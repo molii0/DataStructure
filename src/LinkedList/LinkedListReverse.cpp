@@ -10,7 +10,7 @@ struct Node
 Node* CreateLinkedList(int arr[],int n);
 void PrintList(Node* head);
 
-Node* Reverse(Node* head)
+Node* ReverseIterate(Node* head)
 {
     if(head==NULL||head->next==NULL) return head;
     Node* pre=NULL;
@@ -29,6 +29,24 @@ Node* Reverse(Node* head)
     return current;
 }
 
+void ReverseRecurse_0(Node* head,Node* pre)
+{
+    if(head==NULL) return;
+    ReverseRecurse_0(head->next,head);
+    head->next=pre;
+}
+
+Node* ReverseRecurse_1(Node* head)
+{
+    if(head==NULL||head->next==NULL) return head;
+
+    Node* newhead=ReverseRecurse_1(head->next);
+
+    head->next->next=head;
+    head->next=NULL;
+    return newhead;
+}
+
 int main()
 {
     int arr[10];
@@ -38,7 +56,7 @@ int main()
     }
 
     Node* head=CreateLinkedList(arr,10);
-    Node* head_re=Reverse(head);
+    Node* head_re=ReverseIterate(head);
     PrintList(head_re);
 
     return 0;
